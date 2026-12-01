@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
 
-/* CSS Variables for Original Dark Red Theme */
+/* CSS Variables for Cyan, Royal Blue & Black Theme */
 :root {
-    --bg-dark: #000000;        /* Black */
-    --bg-card: rgba(45, 10, 10, 0.6); /* Translucent Dark Red for cards */
-    --bg-card-hover: rgba(60, 15, 15, 0.8);
-    --text-main: #ffffff;      /* White */
-    --text-muted: #cccccc;     /* Light Gray */
-    --accent: #e04a4a;         /* Soft Red Accent */
-    --accent-hover: #ff6b6b;   /* Lighter Red Hover */
-    --border-color: rgba(255, 255, 255, 0.1);
+    --bg-dark: #000000;                  /* Black */
+    --bg-card: rgba(12, 26, 62, 0.62);   /* Translucent Royal Blue for cards */
+    --bg-card-hover: rgba(18, 40, 92, 0.8);
+    --text-main: #ffffff;                /* White */
+    --text-muted: #cbd5e1;               /* Cool Light Gray */
+    --accent: #00d4ff;                   /* Electric Cyan Accent */
+    --accent-hover: #67e8f9;             /* Lighter Cyan Hover */
+    --royal-blue: #2563eb;               /* Royal Blue Secondary Accent */
+    --border-color: rgba(59, 130, 246, 0.22);
     --nav-height: 110px;
     --transition: all 0.3s ease;
 }
@@ -27,7 +28,7 @@ body.intro-active {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #030305;
+    background: #02050c;
     opacity: 1;
     transition: opacity 0.65s cubic-bezier(0.25, 1, 0.5, 1);
     will-change: opacity;
@@ -93,7 +94,7 @@ canvas.intro-particle-canvas {
 .intro-skip-btn:hover {
     color: #ffffff;
     border-color: var(--accent);
-    box-shadow: 0 0 15px rgba(224, 74, 74, 0.35);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.35);
     transform: translateY(-1px);
 }
 
@@ -229,8 +230,8 @@ canvas.intro-particle-canvas {
     color: #ffffff;
     letter-spacing: -2px;
     text-shadow:
-        0 0 20px rgba(224, 74, 74, 0.8),
-        0 0 50px rgba(224, 74, 74, 0.4);
+        0 0 20px rgba(0, 212, 255, 0.8),
+        0 0 50px rgba(37, 99, 235, 0.55);
     filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9));
 }
 
@@ -266,7 +267,7 @@ canvas.intro-particle-canvas {
     position: absolute;
     width: 12px;
     height: 12px;
-    border-color: rgba(224, 74, 74, 0.5);
+    border-color: rgba(0, 212, 255, 0.55);
     pointer-events: none;
 }
 
@@ -340,7 +341,7 @@ canvas.intro-particle-canvas {
     top: 0;
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, rgba(224, 74, 74, 0.3), var(--accent));
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.5), var(--accent));
     border-radius: 3px;
     will-change: width;
 }
@@ -575,7 +576,7 @@ main {
     bottom: -10px;
     width: 60px;
     height: 4px;
-    background: var(--accent);
+    background: linear-gradient(90deg, var(--royal-blue), var(--accent));
     border-radius: 2px;
 }
 
@@ -592,14 +593,15 @@ main {
 }
 
 .btn-primary {
-    background: var(--accent);
+    background: linear-gradient(135deg, #1d4ed8 0%, #06b6d4 100%);
     color: #fff;
-    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.4);
+    box-shadow: 0 4px 14px rgba(0, 212, 255, 0.35);
 }
 .btn-primary:hover {
-    background: var(--accent-hover);
+    background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%);
     transform: translateY(-2px);
     color: #fff;
+    box-shadow: 0 6px 22px rgba(0, 212, 255, 0.5);
 }
 
 .btn-secondary {
@@ -641,7 +643,8 @@ main {
 }
 .card:hover {
     transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(0, 212, 255, 0.35);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(37, 99, 235, 0.2);
 }
 
 /* Hero Section */
@@ -705,9 +708,9 @@ main {
 }
 
 .skill-badge {
-    background: rgba(20, 184, 166, 0.1);
+    background: rgba(0, 212, 255, 0.1);
     color: var(--accent);
-    border: 1px solid rgba(20, 184, 166, 0.2);
+    border: 1px solid rgba(37, 99, 235, 0.45);
     padding: 0.8rem 1.5rem;
     border-radius: 30px;
     font-weight: 600;
@@ -715,8 +718,10 @@ main {
     transition: var(--transition);
 }
 .skill-badge:hover {
-    background: var(--accent);
+    background: linear-gradient(135deg, #1d4ed8, #06b6d4);
     color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(0, 212, 255, 0.35);
     transform: translateY(-3px);
 }
 
@@ -875,8 +880,8 @@ main {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: rgba(224, 74, 74, 0.15);
-    border: 1px solid rgba(224, 74, 74, 0.3);
+    background: rgba(0, 212, 255, 0.14);
+    border: 1px solid rgba(0, 212, 255, 0.32);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -894,10 +899,10 @@ main {
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--accent);
-    background: rgba(224, 74, 74, 0.12);
+    background: rgba(37, 99, 235, 0.2);
     padding: 0.25rem 0.65rem;
     border-radius: 20px;
-    border: 1px solid rgba(224, 74, 74, 0.25);
+    border: 1px solid rgba(0, 212, 255, 0.3);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -946,7 +951,7 @@ main {
 }
 
 .cert-card:hover .cert-tag {
-    border-color: rgba(224, 74, 74, 0.3);
+    border-color: rgba(0, 212, 255, 0.35);
     color: var(--text-main);
 }
 
@@ -1000,7 +1005,7 @@ main {
 .form-group textarea {
     width: 100%;
     padding: 1rem;
-    background: rgba(30, 10, 10, 0.5);
+    background: rgba(10, 22, 52, 0.55);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     color: var(--text-main);
@@ -1012,7 +1017,7 @@ main {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--accent);
-    background: rgba(45, 10, 10, 0.8);
+    background: rgba(15, 34, 78, 0.85);
 }
 
 .form-status {
@@ -1041,7 +1046,7 @@ main {
 
 /* Footer */
 .footer {
-    background: rgba(20, 5, 5, 0.95);
+    background: rgba(4, 10, 24, 0.95);
     padding: 2rem 0;
     border-top: 1px solid var(--border-color);
     text-align: center;
@@ -1203,13 +1208,13 @@ main {
         top: var(--nav-height);
         left: 0;
         width: 100%;
-        background: rgba(10, 12, 16, 0.97);
+        background: rgba(5, 10, 22, 0.97);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
         padding: 2rem 2.5rem;
         gap: 1.2rem;
-        border-bottom: 1px solid rgba(224, 74, 74, 0.3);
+        border-bottom: 1px solid rgba(0, 212, 255, 0.3);
         box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
         transform: translateY(-120%);
         opacity: 0;
@@ -1290,8 +1295,8 @@ main {
     left: 0;
     width: 32px;
     height: 32px;
-    border: 1.5px solid rgba(224, 74, 74, 0.7);
-    box-shadow: 0 0 14px rgba(224, 74, 74, 0.4);
+    border: 1.5px solid rgba(0, 212, 255, 0.7);
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.4);
     border-radius: 50%;
     pointer-events: none;
     z-index: 99999;
@@ -1310,9 +1315,9 @@ main {
 .cursor-ring.cursor-hover {
     width: 46px;
     height: 46px;
-    border-color: #ff6b6b;
-    background: rgba(224, 74, 74, 0.12);
-    box-shadow: 0 0 22px rgba(224, 74, 74, 0.6), inset 0 0 10px rgba(224, 74, 74, 0.3);
+    border-color: #67e8f9;
+    background: rgba(0, 212, 255, 0.12);
+    box-shadow: 0 0 22px rgba(0, 212, 255, 0.6), inset 0 0 10px rgba(37, 99, 235, 0.35);
 }
 
 .cursor-dot.cursor-hover {

@@ -124,7 +124,7 @@
 
                 ctx.beginPath();
                 ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(224, 74, 74, ${p1.alpha})`;
+                ctx.fillStyle = `rgba(0, 212, 255, ${p1.alpha})`;
                 ctx.fill();
 
                 for (let j = i + 1; j < particles.length; j++) {
@@ -136,7 +136,7 @@
                         ctx.beginPath();
                         ctx.moveTo(p1.x, p1.y);
                         ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(224, 74, 74, ${(1 - dist / 100) * 0.18})`;
+                        ctx.strokeStyle = `rgba(37, 99, 235, ${(1 - dist / 100) * 0.25})`;
                         ctx.lineWidth = 0.8;
                         ctx.stroke();
                     }
@@ -201,59 +201,84 @@ const html = document.documentElement;
 const canvas = document.getElementById("scroll-animation");
 const context = canvas ? canvas.getContext("2d") : null;
 
-const frameCount = 240;
+const frameCount = 190;
 const images = [];
 let imagesLoaded = 0;
 
 const currentFrame = index => (
-    `frames/frame_${index.toString().padStart(5, '0')}.jpg`
+    `frames/frame_${(index + 1).toString().padStart(4, '0')}.png`
 );
 
 if (canvas && context) {
-    // Preload all images and store in array
+    let targetFrameIndex = 0;
+    let renderedFrameIndex = -1;
+    let rafPending = false;
+
+    const drawFrame = (index) => {
+        const img = images[index];
+        if (!img || !img.complete || img.naturalWidth === 0) return false;
+
+        if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+        }
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+        renderedFrameIndex = index;
+        return true;
+    };
+
+    const scheduleRender = () => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+            rafPending = false;
+            if (targetFrameIndex !== renderedFrameIndex) {
+                drawFrame(targetFrameIndex);
+            }
+        });
+    };
+
+    // Preload all 190 PNG frames
     for (let i = 0; i < frameCount; i++) {
         const img = new Image();
         img.src = currentFrame(i);
         images.push(img);
         img.onload = () => {
             imagesLoaded++;
-            if (i === 0) {
-                // When first image loads, draw it
-                canvas.width = images[0].width;
-                canvas.height = images[0].height;
-                context.drawImage(images[0], 0, 0);
+            if (i === 0 && renderedFrameIndex === -1) {
+                drawFrame(0);
+            } else if (i === targetFrameIndex) {
+                scheduleRender();
             }
         };
     }
 
-    let lastFrameIndex = 0;
-
-    window.addEventListener('scroll', () => {
+    const updateScrollFrame = () => {
         // Prevent background image scrubbing while intro is active
         if (document.body.classList.contains('intro-active')) {
             window.scrollTo(0, 0);
             return;
         }
 
-        const scrollTop = html.scrollTop;
+        const scrollTop = window.scrollY || html.scrollTop || 0;
         const maxScrollTop = html.scrollHeight - window.innerHeight;
         if (maxScrollTop <= 0) return;
-        const scrollFraction = scrollTop / maxScrollTop;
 
-        // Calculate the frame index based on the scroll position
+        const scrollFraction = Math.min(1, Math.max(0, scrollTop / maxScrollTop));
         const frameIndex = Math.min(
             frameCount - 1,
-            Math.max(0, Math.floor(scrollFraction * frameCount))
+            Math.max(0, Math.round(scrollFraction * (frameCount - 1)))
         );
 
-        // Request animation frame for smooth rendering if frame changed and is loaded
-        if (frameIndex !== lastFrameIndex && images[frameIndex] && images[frameIndex].complete) {
-            requestAnimationFrame(() => {
-                context.drawImage(images[frameIndex], 0, 0);
-            });
-            lastFrameIndex = frameIndex;
+        if (frameIndex !== targetFrameIndex) {
+            targetFrameIndex = frameIndex;
+            scheduleRender();
         }
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', updateScrollFrame, { passive: true });
+    window.addEventListener('resize', updateScrollFrame, { passive: true });
 }
 
 // ----------------------------------------------------
@@ -443,28 +468,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 _subject: `Portfolio Inquiry from ${name}`
             })
         })
-        .then(response => {
-            if (response.ok) {
-                showStatus('Thank you! Your message was sent directly to Daksh.', 'success');
-                contactForm.reset();
-            } else {
-                throw new Error('Server returned non-200');
-            }
-        })
-        .catch(() => {
-            // Graceful fallback to mail client
-            showStatus('Opening your email client to send the message...', 'success');
-            setTimeout(() => {
-                window.location.href = mailtoUrl;
-                contactForm.reset();
-            }, 600);
-        })
-        .finally(() => {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
-            }
-        });
+            .then(response => {
+                if (response.ok) {
+                    showStatus('Thank you! Your message was sent directly to Daksh.', 'success');
+                    contactForm.reset();
+                } else {
+                    throw new Error('Server returned non-200');
+                }
+            })
+            .catch(() => {
+                // Graceful fallback to mail client
+                showStatus('Opening your email client to send the message...', 'success');
+                setTimeout(() => {
+                    window.location.href = mailtoUrl;
+                    contactForm.reset();
+                }, 600);
+            })
+            .finally(() => {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }
+            });
     });
 });
 
@@ -578,11 +603,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const sparkColors = [
         '#ffffff',   // White-hot core
-        '#ff3838',   // Bright neon red
-        '#e04a4a',   // Crimson accent
-        '#ff7373',   // Hot coral
-        '#ffb3b3',   // Laser pink-white
-        '#ff9933'    // Fiery amber
+        '#00d4ff',   // Electric cyan
+        '#2563eb',   // Royal blue
+        '#38bdf8',   // Sky cyan
+        '#67e8f9',   // Ice cyan
+        '#1d4ed8'    // Deep royal blue
     ];
 
     // Create a spark burst explosion
@@ -639,9 +664,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             ctx.beginPath();
             ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(224, 74, 74, ${sw.life * 0.75})`;
+            ctx.strokeStyle = `rgba(0, 212, 255, ${sw.life * 0.75})`;
             ctx.lineWidth = 1.5 * sw.life;
-            ctx.shadowColor = '#e04a4a';
+            ctx.shadowColor = '#00d4ff';
             ctx.shadowBlur = 10;
             ctx.stroke();
             ctx.shadowBlur = 0;
